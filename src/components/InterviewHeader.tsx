@@ -30,14 +30,14 @@ export default function InterviewHeader({
   onEndInterview,
 }: InterviewHeaderProps) {
   return (
-    <header className="border-b border-border bg-bg-secondary/80 glass sticky top-0 z-50">
+    <header className="border-b border-border bg-bg-secondary/80 glass sticky top-0 z-50 animate-fade-in-down">
       <div className="max-w-5xl mx-auto px-4 py-3 md:px-8">
         <div className="flex items-center justify-between gap-4">
           {/* Left: Logo + type */}
           <div className="flex items-center gap-3">
             <button
               onClick={onEndInterview}
-              className="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-colors"
+              className="flex items-center gap-2 text-text-secondary hover:text-text-primary transition-all hover:-translate-x-0.5"
               aria-label="Back"
             >
               <svg width="18" height="18" fill="none" viewBox="0 0 18 18">
@@ -48,7 +48,7 @@ export default function InterviewHeader({
             <div className="w-px h-6 bg-border" />
 
             <div className="flex items-center gap-2">
-              <div className="w-7 h-7 rounded-lg bg-accent/20 flex items-center justify-center">
+              <div className="w-7 h-7 rounded-lg bg-accent/20 flex items-center justify-center animate-pulse-glow">
                 {interviewType === "dsa" ? (
                   <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
                     <path d="M2 10l3-3 2 2 5-5" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" className="text-accent" />
@@ -76,11 +76,11 @@ export default function InterviewHeader({
             {Array.from({ length: totalQuestions }).map((_, i) => (
               <div
                 key={i}
-                className={`h-1.5 rounded-full transition-all duration-500 ${
+                className={`h-1.5 rounded-full transition-all duration-700 ease-out ${
                   i < currentQuestion
-                    ? "w-8 bg-accent"
+                    ? "w-10 bg-accent shadow-sm shadow-accent/30"
                     : i === currentQuestion
-                    ? "w-8 bg-accent/40"
+                    ? "w-10 bg-accent/40 animate-pulse"
                     : "w-4 bg-border"
                 }`}
               />
@@ -95,9 +95,9 @@ export default function InterviewHeader({
                 <button
                   key={d}
                   onClick={() => onSetDifficulty(d)}
-                  className={`px-2.5 py-1 text-[10px] font-semibold rounded-md border transition-all ${
+                  className={`px-2.5 py-1 text-[10px] font-semibold rounded-md border transition-all duration-300 hover:scale-105 active:scale-95 ${
                     difficulty === d
-                      ? difficultyColors[d]
+                      ? `${difficultyColors[d]} shadow-sm`
                       : "text-text-muted border-transparent hover:text-text-secondary"
                   }`}
                 >

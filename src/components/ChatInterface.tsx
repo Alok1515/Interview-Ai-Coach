@@ -211,7 +211,7 @@ export default function ChatInterface({
         id: generateId(),
         role: "assistant",
         content:
-          "🎉 **Great job!** You've completed all the questions in this interview session.\n\nHere's a quick summary:\n- You tackled all 3 questions\n- Keep practicing to improve your speed and accuracy\n- Remember: the key to acing FAANG interviews is consistent practice\n\nFeel free to start a new session anytime!",
+          "🎉 **Great job!** You've completed all the questions in this interview session.\n\nHere's a quick summary:\n- You tackled all 3 questions\n- Keep practicing to improve your speed and accuracy\n- Remember: the key to acing technical interviews is consistent practice\n\nFeel free to start a new session anytime!",
         timestamp: new Date(),
       };
 
@@ -331,7 +331,7 @@ export default function ChatInterface({
   };
 
   return (
-    <div className="flex flex-col h-screen bg-bg-primary">
+    <div className="flex flex-col h-screen bg-bg-primary page-enter">
       {/* Header */}
       <InterviewHeader
         interviewType={state.type}
@@ -388,15 +388,15 @@ export default function ChatInterface({
       </div>
 
       {/* Input + Action buttons */}
-      <div className="border-t border-border bg-bg-secondary/50 glass">
+      <div className="border-t border-border bg-bg-secondary/50 glass animate-slide-up">
         <div className="max-w-3xl mx-auto px-4 py-3 md:px-8">
           {/* Action buttons */}
           {state.isActive && state.messages.length > 0 && (
-            <div className="flex gap-2 mb-3 flex-wrap">
+            <div className="flex gap-2 mb-3 flex-wrap animate-fade-in-up">
               <button
                 onClick={handleHint}
                 disabled={state.isLoading}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-warning-soft text-warning border border-warning/20 hover:bg-warning/20 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-warning-soft text-warning border border-warning/20 hover:bg-warning/20 transition-all disabled:opacity-40 disabled:cursor-not-allowed hover-lift hover:shadow-md hover:shadow-warning/10 active:scale-95"
               >
                 <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
                   <path d="M7 1a4.5 4.5 0 00-1.5 8.74V11a1 1 0 001 1h1a1 1 0 001-1V9.74A4.5 4.5 0 007 1z" stroke="currentColor" strokeWidth="1.2" />
@@ -407,7 +407,7 @@ export default function ChatInterface({
               <button
                 onClick={handleNextQuestion}
                 disabled={state.isLoading}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-success-soft text-success border border-success/20 hover:bg-success/20 transition-all disabled:opacity-40 disabled:cursor-not-allowed"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-success-soft text-success border border-success/20 hover:bg-success/20 transition-all disabled:opacity-40 disabled:cursor-not-allowed hover-lift hover:shadow-md hover:shadow-success/10 active:scale-95"
               >
                 <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
                   <path d="M1 7h12M9 3l4 4-4 4" stroke="currentColor" strokeWidth="1.2" strokeLinecap="round" strokeLinejoin="round" />
@@ -416,7 +416,7 @@ export default function ChatInterface({
               </button>
               <button
                 onClick={onEndInterview}
-                className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-error-soft text-error border border-error/20 hover:bg-error/20 transition-all ml-auto"
+                className="flex items-center gap-1.5 px-3.5 py-1.5 text-xs font-medium rounded-lg bg-error-soft text-error border border-error/20 hover:bg-error/20 transition-all ml-auto hover-lift hover:shadow-md hover:shadow-error/10 active:scale-95"
               >
                 <svg width="14" height="14" fill="none" viewBox="0 0 14 14">
                   <rect x="2" y="2" width="10" height="10" rx="2" stroke="currentColor" strokeWidth="1.2" />

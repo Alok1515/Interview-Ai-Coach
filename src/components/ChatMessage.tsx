@@ -94,14 +94,14 @@ export default function ChatMessage({
 
   return (
     <div
-      className={`animate-fade-in-up flex gap-3 py-3 ${
-        isUser ? "justify-end" : "justify-start"
+      className={`flex gap-3 py-3 ${
+        isUser ? "justify-end msg-enter-right" : "justify-start msg-enter-left"
       }`}
     >
       {/* AI Avatar */}
       {!isUser && (
-        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center mt-1">
-          <svg width="16" height="16" fill="none" viewBox="0 0 16 16">
+        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-accent/20 flex items-center justify-center mt-1 animate-border-glow border border-accent/20 transition-all hover:bg-accent/30 hover:scale-110">
+          <svg width="16" height="16" fill="none" viewBox="0 0 16 16" className="animate-float-slow">
             <path
               d="M8 1L2 4.5v7L8 15l6-3.5v-7L8 1z"
               stroke="currentColor"
@@ -119,10 +119,10 @@ export default function ChatMessage({
         }`}
       >
         <div
-          className={`px-4 py-3 rounded-2xl text-sm leading-relaxed ${
+          className={`px-4 py-3 rounded-2xl text-sm leading-relaxed transition-all duration-300 ${
             isUser
-              ? "bg-user-bubble text-white rounded-br-md"
-              : "bg-ai-bubble text-text-primary rounded-bl-md border border-border/50"
+              ? "bg-user-bubble text-white rounded-br-md hover:shadow-lg hover:shadow-accent/10"
+              : "bg-ai-bubble text-text-primary rounded-bl-md border border-border/50 hover:border-accent/20 hover:shadow-lg hover:shadow-accent/5"
           }`}
         >
           {renderContent(message.content)}
@@ -188,7 +188,7 @@ export default function ChatMessage({
 
       {/* User Avatar */}
       {isUser && (
-        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-accent flex items-center justify-center mt-1">
+        <div className="flex-shrink-0 w-8 h-8 rounded-full bg-accent flex items-center justify-center mt-1 transition-all hover:scale-110 hover:shadow-md hover:shadow-accent/30">
           <span className="text-xs font-bold text-white">U</span>
         </div>
       )}
